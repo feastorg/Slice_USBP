@@ -986,7 +986,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/E_STOP")
+			(net "/E_STOP_IN")
 			(pinfunction "D2")
 			(pintype "bidirectional")
 			(uuid "bbdacfa9-8e58-4ce9-b3b5-969b1789951b")
@@ -2679,6 +2679,304 @@
 			(uuid "e9cce6ac-659e-4689-9c95-23ac94b5f8d1")
 		)
 		(embedded_fonts no)
+	)
+	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(layer "F.Cu")
+		(uuid "15cdaca7-4769-413a-a0e5-85442871bb7f")
+		(at 139.1 98.75 90)
+		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor handsolder")
+		(property "Reference" "R4"
+			(at 1.1 1.27 90)
+			(layer "F.SilkS")
+			(uuid "2224c7c0-69a9-4a14-91a6-0cd440af5baa")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 0 1.65 90)
+			(layer "F.Fab")
+			(uuid "ebf33e73-2040-4d2d-b481-bcf532a8df85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4c69cfa-4d7d-4fea-80d6-0a722020207d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pulls the bus e-stop line down: an open line reads LOW (stop)"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "424ff51c-b997-415d-856b-96ab4d1bc15e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a2e71308-d00e-4c36-bec7-4dc474f477ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/1724584d-8c06-49c6-9e0f-82aa847040e0")
+		(sheetname "/")
+		(sheetfile "BREAD_Slice.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.227064 -0.735)
+			(end 0.227064 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "550e325b-c11d-4ce4-b633-b9d3c61512c2")
+		)
+		(fp_line
+			(start -0.227064 0.735)
+			(end 0.227064 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "49d121aa-275b-4b7d-a735-bb8eba8e0713")
+		)
+		(fp_rect
+			(start -1.85 -0.95)
+			(end 1.85 0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8ba81040-6445-4334-8153-75d671da4f55")
+		)
+		(fp_rect
+			(start -1 -0.625)
+			(end 1 0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c7dade2e-32dc-486d-9eb9-aab1da2bc0f3")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "14a52d0e-68b5-4b0d-809e-07b7231f176d")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1 0 90)
+			(size 1.2 1.4)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(net "/E_STOP_IN")
+			(uuid "893a4372-e8a6-4db8-a050-ffdaa96e9785")
+		)
+		(pad "2" smd roundrect
+			(at 1 0 90)
+			(size 1.2 1.4)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(net "GND")
+			(uuid "f1b0396b-ad06-4314-a170-20e03eb20afb")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(layer "F.Cu")
+		(uuid "20baece0-bb65-41ca-9db2-baf4895cf875")
+		(at 135.105 96.755)
+		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor handsolder")
+		(property "Reference" "R3"
+			(at 2.695 -1.055 0)
+			(layer "F.SilkS")
+			(uuid "33560012-2cb3-4091-96fa-d4f81647bf8a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 1.65 0)
+			(layer "F.Fab")
+			(uuid "a765eaee-f95a-4583-8ade-42a85b68bf4e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "792cfbf9-b6a1-48d4-adee-2805a484bdea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Series resistor on the bus e-stop line into the Nano"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f78d9ff8-47ee-4f53-bf9f-455582d4c7c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0fac1c11-f45c-4677-915f-48f1c55ee8d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f21b7412-321b-4f53-84f8-f99a9f4db88c")
+		(sheetname "/")
+		(sheetfile "BREAD_Slice.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.227064 -0.735)
+			(end 0.227064 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7626f6b1-d6df-48cf-881c-4bc1f9a660f7")
+		)
+		(fp_line
+			(start -0.227064 0.735)
+			(end 0.227064 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "c5449737-cd7d-4c12-933b-c24ff5181132")
+		)
+		(fp_rect
+			(start -1.85 -0.95)
+			(end 1.85 0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "e2afe894-970b-4f80-8fff-eee2f909716c")
+		)
+		(fp_rect
+			(start -1 -0.625)
+			(end 1 0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0dd2b83e-f42c-4b3e-ac61-6b8498409934")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "849ee4fb-1d8a-484e-9978-da7d7c59f1ca")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1 0)
+			(size 1.2 1.4)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(net "/E_STOP")
+			(uuid "02ebb4fe-bad3-4424-aa03-e6669e704d1c")
+		)
+		(pad "2" smd roundrect
+			(at 1 0)
+			(size 1.2 1.4)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.208333)
+			(net "/E_STOP_IN")
+			(uuid "40f4b563-eff0-4b43-bb6a-80e955848f81")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_USB:USB_A_Molex_67643_Horizontal"
 		(layer "F.Cu")
@@ -9310,6 +9608,14 @@
 		(uuid "7b5975e3-ee29-49bc-80bf-dbcf2218723b")
 	)
 	(segment
+		(start 139.1 97.75)
+		(end 139.1 96.45)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "2ad26a7c-2d05-4826-aaa9-208f6df98f20")
+	)
+	(segment
 		(start 157.85 99.98)
 		(end 155.5 99.98)
 		(width 0.25)
@@ -9384,6 +9690,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "9e04464b-6a45-4ffc-aa25-048975524960")
+	)
+	(via
+		(at 139.1 96.45)
+		(size 0.8)
+		(drill 0.4)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "abe79fcb-6aef-4e4a-ab71-18037695189f")
 	)
 	(via
 		(at 155.5 99.98)
@@ -9632,52 +9946,28 @@
 		(uuid "ed183076-9838-4131-96ff-2017f7ae00cc")
 	)
 	(segment
-		(start 132.08 106.1)
-		(end 141.11 106.1)
-		(width 0.5)
+		(start 139.1 99.75)
+		(end 139.1 104.09)
+		(width 0.25)
 		(layer "F.Cu")
-		(net "/E_STOP")
-		(uuid "0f17ecd9-95b6-407a-a646-7b0516049b44")
+		(net "/E_STOP_IN")
+		(uuid "033f5d1a-8bc1-4761-8f4e-34d84dbaffdf")
 	)
 	(segment
-		(start 126.2 91.05)
-		(end 126.85 91.05)
-		(width 0.5)
+		(start 136.105 96.755)
+		(end 139.1 99.75)
+		(width 0.25)
 		(layer "F.Cu")
-		(net "/E_STOP")
-		(uuid "5734a35e-5b3a-49ab-ba2f-5dbe87967ff2")
+		(net "/E_STOP_IN")
+		(uuid "b0427753-7ddc-4ebf-b1df-1d45435c0cd5")
 	)
 	(segment
-		(start 129.8 94)
-		(end 129.8 103.82)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/E_STOP")
-		(uuid "79ce8aa2-6df9-47d9-8dfb-8a7abea734e8")
-	)
-	(segment
-		(start 126.85 91.05)
-		(end 129.8 94)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/E_STOP")
-		(uuid "b739d922-8295-4268-aedb-37720bccc989")
-	)
-	(segment
-		(start 129.8 103.82)
-		(end 132.08 106.1)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "/E_STOP")
-		(uuid "df2df9e2-4a91-4888-aec8-66c3757d0881")
-	)
-	(segment
-		(start 141.11 106.1)
+		(start 139.1 104.09)
 		(end 142.61 107.6)
-		(width 0.5)
+		(width 0.25)
 		(layer "F.Cu")
-		(net "/E_STOP")
-		(uuid "f26c0da3-8b42-4192-8363-0225cb81a83d")
+		(net "/E_STOP_IN")
+		(uuid "c34f078e-f159-43f5-9a55-d120d1577946")
 	)
 	(segment
 		(start 129.1 96.49)
@@ -10672,6 +10962,22 @@
 		(layer "B.Cu")
 		(net "+12V")
 		(uuid "f687f6f3-5a06-4d8a-96bb-b19136f47e5a")
+	)
+	(segment
+		(start 131.905 96.755)
+		(end 134.105 96.755)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "/E_STOP")
+		(uuid "19cdbf08-38bf-49e8-a9b3-ac247b57a439")
+	)
+	(segment
+		(start 126.2 91.05)
+		(end 131.905 96.755)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "/E_STOP")
+		(uuid "fd5abbb6-73d2-436d-8cba-59624fabee5b")
 	)
 	(segment
 		(start 178.4375 86.6)
