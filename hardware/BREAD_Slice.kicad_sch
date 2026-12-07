@@ -11167,8 +11167,8 @@
 				)
 			)
 		)
-		(property "Value" "100 nF"
-			(at 186.69 81.28 90)
+		(property "Value" "100n 50V X7R"
+			(at 184.15 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

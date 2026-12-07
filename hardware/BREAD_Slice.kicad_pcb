@@ -6635,7 +6635,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100 nF"
+		(property "Value" "100n 50V X7R"
 			(at 0 -1.85 180)
 			(layer "B.Fab")
 			(uuid "006929eb-3b85-4a67-9267-47b1734ab420")
