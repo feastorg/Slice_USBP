@@ -5438,6 +5438,28 @@
 		)
 		(uuid "9ad3a078-b08b-48d4-af7a-6d991ff714de")
 	)
+	(text "Notes"
+		(exclude_from_sim no)
+		(at 76.2 154.94 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left top)
+		)
+		(uuid "8d7a34bc-7090-48d9-8a0c-7fb8876cf05a")
+	)
+	(text "- J1 is a 5 V I2C port, not Qwiic: it carries +5V and the bus I2C lines\n  (I2C_CLK, I2C_DAT) straight from the backplane, with no level shifting.\n  Do not plug a 3.3 V Qwiic device into it. The fleet's Qwiic block\n  (+3V3 behind a PCA9306, 4.7k on the 3.3 V side) comes in the next revision."
+		(exclude_from_sim no)
+		(at 76.2 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "7d2b46c0-7bf8-4821-9e15-7578d03032eb")
+	)
 	(junction
 		(at 248.92 85.09)
 		(diameter 0)

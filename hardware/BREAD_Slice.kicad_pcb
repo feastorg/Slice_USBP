@@ -9242,7 +9242,7 @@
 			(justify bottom mirror)
 		)
 	)
-	(gr_text "5V I2C \nConnector"
+	(gr_text "5V I2C\nnot Qwiic"
 		(at 150.198 131.8 0)
 		(layer "B.SilkS")
 		(uuid "798f7164-8fde-48a0-b760-450a5bdaf8cf")
