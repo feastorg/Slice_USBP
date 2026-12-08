@@ -7,6 +7,11 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "BREAD Slice / USB Ports / SLC_USBP")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -9059,250 +9064,6 @@
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
 	)
-	(gr_line
-		(start 115.300001 72.2)
-		(end 124.600001 72.2)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "a5017c87-baf8-4e88-a993-234071b77ccf")
-	)
-	(gr_line
-		(start 115.3 107.1)
-		(end 115.300001 72.2)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "284ab0c1-b9f0-49ad-9223-ac9bc7203b71")
-	)
-	(gr_line
-		(start 124.600001 72.2)
-		(end 124.6 49.1)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "a55c0acb-cab1-4f8d-af86-151b465f7585")
-	)
-	(gr_line
-		(start 124.6 107.1)
-		(end 115.3 107.1)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "fcb1749b-7769-482d-b0d9-e24b1b3e53a4")
-	)
-	(gr_line
-		(start 124.6 130.5)
-		(end 124.6 107.1)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "f701208d-cfde-4b53-8e6b-2993f746357f")
-	)
-	(gr_arc
-		(start 127.444 130.468001)
-		(mid 130.484559 131.727441)
-		(end 131.744 134.768)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "5ff0107a-d661-42b3-a8cd-d18b379c788d")
-	)
-	(gr_line
-		(start 127.6 49.1)
-		(end 124.6 49.1)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "10742d79-03e3-4e9e-a4fe-876ee63bbf43")
-	)
-	(gr_line
-		(start 127.6 130.5)
-		(end 124.6 130.5)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "efc31857-649e-4761-93a9-9ab78c622866")
-	)
-	(gr_line
-		(start 131.744 134.768)
-		(end 131.744 137.768)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "68f02e18-488b-4023-a649-a7c66dd46835")
-	)
-	(gr_line
-		(start 131.9 41.8)
-		(end 184.5 41.800001)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "a988d3ca-2305-4034-8a1a-7fa09b13aff1")
-	)
-	(gr_arc
-		(start 131.9 44.799999)
-		(mid 130.64056 47.840559)
-		(end 127.6 49.1)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "54301e7d-bd14-4eaf-94f1-80aa016b0ea5")
-	)
-	(gr_line
-		(start 131.9 44.8)
-		(end 131.9 41.8)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "4d1ca870-fcdf-4cf6-bf0e-7da4f3bd0ac2")
-	)
-	(gr_line
-		(start 132.944 137.768)
-		(end 131.744 137.768)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "477a8d47-4cbf-473b-88cd-6f833143f1c6")
-	)
-	(gr_line
-		(start 132.944 142.468)
-		(end 132.944 137.768)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "535287a5-db09-4850-822d-f72295122619")
-	)
-	(gr_line
-		(start 159.688 139.799999)
-		(end 159.688 142.499999)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "aa57e3e8-a475-4122-8f0d-a51f2c4bbf3f")
-	)
-	(gr_line
-		(start 159.688 142.499999)
-		(end 132.944 142.468)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "b88e8011-0f0b-4ce5-9978-df2395c6ba54")
-	)
-	(gr_line
-		(start 177.6 137.799999)
-		(end 177.6 139.799999)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "65d4dfc7-ed16-4b70-8638-d438721a5a8c")
-	)
-	(gr_line
-		(start 184.5 137.8)
-		(end 177.6 137.799999)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "0229b853-2671-414c-ae3d-1432e3ca9a0f")
-	)
-	(gr_arc
-		(start 184.5 137.8)
-		(mid 183.326372 134.230419)
-		(end 185.396887 131.094772)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "ab241b1e-4575-4a08-a55e-f1d3c6762c17")
-	)
-	(gr_line
-		(start 185.188 139.799999)
-		(end 159.688 139.799999)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "bd4d6e9f-0f34-4ca8-b3c1-e48687bba804")
-	)
-	(gr_arc
-		(start 185.395257 48.507978)
-		(mid 183.323983 45.370683)
-		(end 184.5 41.800001)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "05394c33-50fb-4d9f-b3bd-015003b8062f")
-	)
-	(gr_line
-		(start 185.4 48.499999)
-		(end 192.6 48.499999)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "3acb62cf-5b6f-4df9-b2ed-90e318c446b0")
-	)
-	(gr_line
-		(start 185.4 131.1)
-		(end 192.6 131.099998)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "b43e97f0-7bdf-4925-b4cb-b650cd1fd806")
-	)
-	(gr_line
-		(start 192.6 131.099998)
-		(end 192.6 48.499999)
-		(stroke
-			(width 0.1)
-			(type dash)
-		)
-		(layer "Margin")
-		(uuid "aeffc43e-48eb-4c28-b028-06eea58e6015")
-	)
 	(gr_text "SYNC"
 		(at 130.22 96.122 0)
 		(layer "F.SilkS")
@@ -9425,8 +9186,8 @@
 			)
 		)
 	)
-	(gr_text "BREAD Slice\nUSB Ports\n(SLC_USBP)\nCam K Brooks\nrev.A [09-2024]"
-		(at 126.7 103.5 270)
+	(gr_text "BREAD Slice\nUSB Ports\nSLC_USBP\nG3 r1 12-2026"
+		(at 157.6 46.3 0)
 		(layer "F.SilkS")
 		(uuid "5abfd3cf-8b82-409d-b0dd-ab0b45a460bd")
 		(effects
@@ -9434,7 +9195,6 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-			(justify left)
 		)
 	)
 	(gr_text "USB1"
