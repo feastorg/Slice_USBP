@@ -6466,7 +6466,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10 nF"
+		(property "Value" "10u 25V X7R"
 			(at 0 -1.85 0)
 			(layer "B.Fab")
 			(uuid "206054d2-c2a8-456a-8ea6-7a523847fc61")
@@ -6478,7 +6478,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/short/qcd8n7"
+		(property "Datasheet" ""
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -6535,6 +6535,20 @@
 			)
 		)
 		(property ki_fp_filters "SMD*_Pol c_elec* C*elec TantalC* Elko* CP*")
+		(property "MPN" "C3216X7R1E106K160AB"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8c715297-6576-432b-b03a-a248232bd1d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/a1231c59-7be1-40af-b791-cabf5d6abfcd")
 		(sheetname "Root")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -8606,7 +8620,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10 nF"
+		(property "Value" "10u 25V X7R"
 			(at 0 -1.85 270)
 			(layer "B.Fab")
 			(uuid "8fa7b2f1-0a1c-48e4-a463-ffe86cf5048d")
@@ -8618,7 +8632,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/short/qcd8n7"
+		(property "Datasheet" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8675,6 +8689,20 @@
 			)
 		)
 		(property ki_fp_filters "SMD*_Pol c_elec* C*elec TantalC* Elko* CP*")
+		(property "MPN" "C3216X7R1E106K160AB"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "18fc13a1-19c1-492f-99ff-e4a7355952f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/066824a3-345f-45f3-83e1-5a61715f721c")
 		(sheetname "Root")
 		(sheetfile "BREAD_Slice.kicad_sch")

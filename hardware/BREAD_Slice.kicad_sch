@@ -8598,7 +8598,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_US")
+		(lib_id "Device:C")
 		(at 139.7 105.41 180)
 		(unit 1)
 		(body_style 1)
@@ -8619,7 +8619,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10 nF"
+		(property "Value" "10u 25V X7R"
 			(at 136.779 104.267 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8641,7 +8641,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/short/qcd8n7"
+		(property "Datasheet" ""
 			(at 139.7 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -8682,6 +8682,17 @@
 			(effects
 				(font
 					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "MPN" "C3216X7R1E106K160AB"
+			(at 139.7 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10679,7 +10690,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_US")
+		(lib_id "Device:C")
 		(at 134.62 36.83 180)
 		(unit 1)
 		(body_style 1)
@@ -10700,7 +10711,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10 nF"
+		(property "Value" "10u 25V X7R"
 			(at 131.699 35.687 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10722,7 +10733,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/short/qcd8n7"
+		(property "Datasheet" ""
 			(at 134.62 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -10763,6 +10774,17 @@
 			(effects
 				(font
 					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "MPN" "C3216X7R1E106K160AB"
+			(at 134.62 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
