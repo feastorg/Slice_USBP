@@ -20,12 +20,20 @@ hardware:
     retire_by: the next board revision puts J1 on the front edge
     issue: 8
   - item: zones.front_io:J3
-    reason: the USB-A socket sits up to 7.7 mm behind the front opening; front-panel.md excepts its plug, not where the socket sits
-    retire_by: the next board revision brings the socket to the front edge
+    reason: the USB-A socket's face is on the front edge, but its 15.3 mm body is longer than the 11.1 mm opening is deep
+    retire_by: never; a USB-A socket is longer than the opening is deep
     issue: 8
   - item: zones.front_io:J4
-    reason: the USB-A socket sits up to 7.5 mm behind the front opening; front-panel.md excepts its plug, not where the socket sits
-    retire_by: the next board revision brings the socket to the front edge
+    reason: the USB-A socket's face is on the front edge, but its 15.3 mm body is longer than the 11.1 mm opening is deep
+    retire_by: never; a USB-A socket is longer than the opening is deep
+    issue: 8
+  - item: zones.front_edge:J3
+    reason: the USB-A socket's face is on the front edge so a plug goes in from outside; its courtyard reaches 0.5 mm past the edge, and the case notches the panel for it
+    retire_by: never; the plug must reach the socket from outside the case
+    issue: 8
+  - item: zones.front_edge:J4
+    reason: the USB-A socket's face is on the front edge so a plug goes in from outside; its courtyard reaches 0.5 mm past the edge, and the case notches the panel for it
+    retire_by: never; the plug must reach the socket from outside the case
     issue: 8
   mcu:
     form_factor: nano
