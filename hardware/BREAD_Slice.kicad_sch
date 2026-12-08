@@ -8283,7 +8283,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_US")
+		(lib_id "Device:C")
 		(at 255.27 85.09 270)
 		(unit 1)
 		(body_style 1)
@@ -8304,7 +8304,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF_t"
+		(property "Value" "100n 50V X7R"
 			(at 250.19 89.9414 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8315,7 +8315,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 248.92 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -8326,7 +8326,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/short/qcd8n7"
+		(property "Datasheet" ""
 			(at 260.35 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -8367,6 +8367,17 @@
 			(effects
 				(font
 					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 255.27 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9218,7 +9229,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 243.332 100.33 90)
 			(hide yes)
 			(show_name no)
@@ -9241,6 +9252,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 245.11 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
 			(at 245.11 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10192,7 +10214,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 245.364 78.994 90)
 			(hide yes)
 			(show_name no)
@@ -10215,6 +10237,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 245.11 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
 			(at 245.11 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -10810,7 +10843,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 190.5 73.9648 0)
 			(hide yes)
 			(show_name no)
@@ -10833,6 +10866,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 186.69 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 186.69 74.93 0)
 			(hide yes)
 			(show_name no)
