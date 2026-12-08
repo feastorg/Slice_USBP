@@ -14,6 +14,19 @@ hardware:
     thickness: 1.6mm
   mounting:
     pattern: slice-S-v0
+  exceptions:
+  - item: zones.front_io:J1
+    reason: the 5 V I2C jack sits on the bus-side edge, facing the case wall, so a cable reaches it only with the slice out of the case
+    retire_by: the next board revision puts J1 on the front edge
+    issue: 8
+  - item: zones.front_io:J3
+    reason: the USB-A socket sits up to 7.7 mm behind the front opening; front-panel.md excepts its plug, not where the socket sits
+    retire_by: the next board revision brings the socket to the front edge
+    issue: 8
+  - item: zones.front_io:J4
+    reason: the USB-A socket sits up to 7.5 mm behind the front opening; front-panel.md excepts its plug, not where the socket sits
+    retire_by: the next board revision brings the socket to the front edge
+    issue: 8
   mcu:
     form_factor: nano
   core: v1
