@@ -152,7 +152,7 @@ at a time, and turn a port off when its FAULT stays low.
 
 **Ignore a port's FAULT for 50 ms after turning it on.** A device that draws
 500 mA from the start leaves only the rest of the limit to charge the 150 µF, so
-FAULT goes low about 9 ms after the enable although nothing is wrong. At worst
+FAULT can go low about 9 ms after the enable although nothing is wrong. At worst
 (532 mA limit, capacitor +20 %) charging takes about 23 ms, the switch's turn-on
 up to 3 ms and FAULT's release up to 11 ms: 37 ms.
 
@@ -161,7 +161,8 @@ JP1-JP4 are bridged by default; cut one to isolate that bus line from the Nano.
 ### Simulation
 
 `python3 hardware/sim/check.py`, with `kicad-cli` and `ngspice` on the PATH,
-compares all four ports, the buck's feedback, the input and the Nano's pins with
+compares all four ports, the buck's feedback, the input and the Nano's port
+pins with
 the schematic, and simulates port 1 from the E-stop line to the socket. With the
 datasheets' typical values:
 
