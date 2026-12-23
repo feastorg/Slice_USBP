@@ -1,0 +1,204 @@
+# Expected behaviour of port 1, worked by hand from the schematic and the datasheets:
+# TPS2553 (SLVS841G), INA180 (SBOS741H), SN74LVC2G08 (SCES198N), SN74LVC1G17 (SCES351Y).
+#
+# RILIM 44.2k: 25230 / R^1.016 = 537 mA, 23950 / R^0.977 = 591 mA, 22980 / R^0.94 = 653 mA.
+# Current reading: 50 mohm x 100 = 5 V/A: 2.50 V at 0.5 A, 2.96 V in limit.
+# Start-up: 150 uF x 4.75 V / 0.591 A = 1.2 ms of current limit. FAULT waits 3 ms at least, so
+# a start into the capacitor must not raise it. The device draws 0.5 A from 8 ms; the socket is
+# shorted at 20 ms.
+# EN: the TPS2553 is off below 0.66 V and on above 1.1 V.
+
+mirrors = ["R1", "R2", "R3", "R15", "R19", "R11", "R14", "R12", "R13", "C20", "C22", "C23"]
+
+# Pins in the order of the X line's nodes.
+[ic.U2]
+value = "74LVC1G17"
+pins = ["2", "3", "4", "5"]
+
+[ic.U3]
+value = "SN74LVC2G08DCT"
+pins = ["1", "2", "7", "8", "4"]
+
+[ic.U5]
+value = "TPS2553DBVR"
+pins = ["1", "2", "3", "4", "5", "6"]
+
+[ic.U11]
+value = "INA180A3"
+pins = ["1", "2", "3", "4", "5"]
+
+# ---- E-stop high, Nano pin high from 1 ms, 0.5 A from 8 ms, short at 20 ms
+
+[[case]]
+name = "run"
+analysis = ".tran 10u 40m"
+alter = ["alterparam iload=0.5", "alterparam rshort=20m", "reset"]
+
+[[measure]]
+case = "run"
+name = "t_on"
+meas = "trig at=1m targ v(vbus) val=4.75 rise=1"
+max = 0.01
+
+[[measure]]
+case = "run"
+name = "fault_start"
+meas = "min v(fault) from=0 to=19m"
+min = 4.5
+
+[[measure]]
+case = "run"
+name = "vbus_half_amp"
+meas = "find v(vbus) at=19m"
+min = 4.75
+max = 5.25
+
+[[measure]]
+case = "run"
+name = "adc_half_amp"
+meas = "find v(adc) at=19m"
+expect = 2.5
+rtol = 0.005
+
+[[measure]]
+case = "run"
+name = "adc_short"
+meas = "find v(adc) at=39m"
+expect = 2.956
+rtol = 0.005
+
+[[measure]]
+case = "run"
+name = "t_fault"
+meas = "trig at=20m targ v(fault) val=2.5 fall=1"
+min = 0.003
+max = 0.011
+
+[[measure]]
+case = "run"
+name = "fault_low"
+meas = "find v(fault) at=39m"
+max = 0.4
+
+# ---- The current limit at its two ends
+
+[[case]]
+name = "limit_min"
+analysis = ".tran 10u 40m"
+alter = ["alterparam rshort=20m", "alterparam scl=0.909", "reset"]
+
+[[measure]]
+case = "limit_min"
+name = "adc_limit_min"
+meas = "find v(adc) at=39m"
+expect = 2.687
+rtol = 0.005
+
+[[case]]
+name = "limit_max"
+analysis = ".tran 10u 40m"
+alter = ["alterparam rshort=20m", "alterparam scl=1.105", "reset"]
+
+[[measure]]
+case = "limit_max"
+name = "adc_limit_max"
+meas = "find v(adc) at=39m"
+expect = 3.266
+rtol = 0.005
+
+# ---- INA180 offset at its 12 V common-mode limit, 500 uV: 10 mA at every current
+
+[[case]]
+name = "offset"
+analysis = ".tran 10u 40m"
+alter = ["alterparam iload=0.5", "alterparam vos=500u", "reset"]
+
+[[measure]]
+case = "offset"
+name = "adc_offset"
+meas = "find v(adc) at=19m"
+expect = 2.55
+rtol = 0.005
+
+# ---- Every port off: E-stop low, line open, Nano in reset (pin floating), logic 5 V lost
+
+[[case]]
+name = "stop_low"
+analysis = ".tran 10u 40m"
+alter = ["alter Vestop dc=0"]
+
+[[measure]]
+case = "stop_low"
+name = "en_stop_low"
+meas = "max v(en) from=1m to=40m"
+max = 0.3
+
+[[measure]]
+case = "stop_low"
+name = "vbus_stop_low"
+meas = "max v(vbus) from=1m to=40m"
+max = 0.05
+
+[[case]]
+name = "stop_open"
+analysis = ".tran 10u 40m"
+alter = ["alter Restop=1e9"]
+
+[[measure]]
+case = "stop_open"
+name = "en_stop_open"
+meas = "max v(en) from=1m to=40m"
+max = 0.3
+
+[[measure]]
+case = "stop_open"
+name = "vbus_stop_open"
+meas = "max v(vbus) from=1m to=40m"
+max = 0.05
+
+[[case]]
+name = "nano_reset"
+analysis = ".tran 10u 40m"
+alter = ["alter Rnano=1e9"]
+
+[[measure]]
+case = "nano_reset"
+name = "en_nano_reset"
+meas = "max v(en) from=1m to=40m"
+max = 0.3
+
+[[measure]]
+case = "nano_reset"
+name = "vbus_nano_reset"
+meas = "max v(vbus) from=1m to=40m"
+max = 0.05
+
+[[case]]
+name = "no_5v"
+analysis = ".tran 10u 40m"
+alter = ["alter V5 dc=0"]
+
+[[measure]]
+case = "no_5v"
+name = "en_no_5v"
+meas = "max v(en) from=1m to=40m"
+max = 0.3
+
+[[measure]]
+case = "no_5v"
+name = "vbus_no_5v"
+meas = "max v(vbus) from=1m to=40m"
+max = 0.05
+
+# ---- Why R19 is there: without it the unpowered gate's leakage turns the port on
+
+[[case]]
+name = "no_5v_no_r19"
+analysis = ".tran 10u 40m"
+alter = ["alter V5 dc=0", "alter R19=1e9"]
+
+[[measure]]
+case = "no_5v_no_r19"
+name = "vbus_no_r19"
+meas = "find v(vbus) at=19m"
+min = 4.5
