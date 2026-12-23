@@ -1,6 +1,6 @@
 * Slice_USBP port 1: E-stop chain, TPS2553 switch, shunt, current sense, output capacitor
 .include "models/usbp_parts.lib"
-.param vestop=5 vnano=5 v5=5 iload=0 rshort=1e9 rnano=25 scl=1 vos=0
+.param vestop=5 vnano=5 v5=5 iload=0 tload=8m tsh=20m rshort=1e9 rnano=25 scl=1 vos=0
 * logic 5 V and the port supply (5.08 V behind U9's impedance), up before the ports
 V5 vcc 0 DC {v5}
 Vusb usrc 0 DC 5.08
@@ -28,9 +28,9 @@ XU11 i1 0 vsw vbus vcc INA180A3_BEH vos={vos}
 R13 i1 adc 1k
 C22 adc 0 100n
 C23 vbus 0 150u
-* the device: current from 8 ms, and a short from 20 ms
-Bload vbus 0 I = (time > 8m && V(vbus) > 1) ? {iload} : 0
+* the device: current from tload (8 ms), and a short from 20 ms
+Bload vbus 0 I = (time > {tload} && V(vbus) > 1) ? {iload} : 0
 Sshort vbus sh gate 0 SWS
 Rshort sh 0 {rshort}
-Vgate gate 0 PWL(0 0 20m 0 20.001m 1)
+Vgate gate 0 PWL(0 0 {tsh} 0 {tsh+1u} 1)
 .model SWS SW(Vt=0.5 Vh=0 Ron=1m Roff=1e9)

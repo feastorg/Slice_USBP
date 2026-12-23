@@ -1,12 +1,60 @@
 # Expected behaviour of port 1, worked by hand from the schematic and the datasheets:
 # TPS2553 (SLVS841G), INA180 (SBOS741H), SN74LVC2G08 (SCES198N), SN74LVC1G17 (SCES351Y).
 #
-# RILIM 44.2k: 25230 / R^1.016 = 537 mA, 23950 / R^0.977 = 591 mA, 22980 / R^0.94 = 653 mA.
+# RILIM 44.2k: 25230 / R^1.016 = 537 mA, 23950 / R^0.977 = 591 mA, 22980 / R^0.94 = 653 mA;
+# 532 and 659 mA at the ends of its 1 %.
 # Current reading: 50 mohm x 100 = 5 V/A: 2.50 V at 0.5 A, 2.96 V in limit.
 # Start-up: 150 uF x 4.75 V / 0.591 A = 1.2 ms of current limit. FAULT waits 3 ms at least, so
 # a start into the capacitor must not raise it. The device draws 0.5 A from 8 ms; the socket is
 # shorted at 20 ms.
 # EN: the TPS2553 is off below 0.66 V and on above 1.1 V.
+
+# Nodes the four ports have in common; every other node is a port's own.
+shared = ["0", "vcc", "vusb", "ok"]
+
+# What the bench leaves out: the buck, its input, the Nano. A net lists all its pins, or some
+# when it ends in " ...".
+values = { C1 = "22u 25V X5R", C19 = "75p 50V C0G", D3 = "SMBJ15A", F1 = "2A", Q1 = "DMP6023LE", R4 = "100k", R5 = "100k 1%", R6 = "13.3k 1%", R7 = "10k 1%", R8 = "10k 1%", R9 = "30k 1%", R10 = "10k 1%", R50 = "430R 1%", R51 = "10k 1%", U9 = "TPS54302DDC", U10 = "74LVC1G17" }
+nets = [
+    "A1.9 R15.1 U3.1",
+    "A1.10 R25.1 U3.5",
+    "A1.11 R35.1 U4.1",
+    "A1.12 R45.1 U4.5",
+    "A1.13 R14.2 U5.4",
+    "A1.14 R24.2 U6.4",
+    "A1.15 R34.2 U7.4",
+    "R44.2 U8.4 U10.2",
+    "U10.4 R50.1",
+    "R50.2 A1.16",
+    "A1.22 R13.2 C22.1",
+    "A1.21 R23.2 C32.1",
+    "A1.20 R33.2 C42.1",
+    "A1.19 R43.2 C52.1",
+    "A1.25 R7.2 R8.1",
+    "A1.26 R9.2 R10.1",
+    "U3.7 U5.3 R19.1",
+    "U3.3 U6.3 R29.1",
+    "U4.7 U7.3 R39.1",
+    "U4.3 U8.3 R49.2",
+    "J1.6 R1.1",
+    "JP5.1 R1.2 R2.1 U2.2",
+    "JP5.2 R51.2",
+    "A1.5 R3.2",
+    "J2.1 C23.1 R12.1 U11.4 U21.5",
+    "J3.1 C33.1 R22.1 U12.4 U22.5",
+    "J4.1 C43.1 R32.1 U13.4 U23.5",
+    "J5.1 C53.1 R42.1 U14.4 U24.5",
+    "J1.2 J1.9 F1.1 C1.2 R9.1 U1.2 U1.3",
+    "F1.2 Q1.2",
+    "Q1.1 R4.1",
+    "Q1.3 D3.1 C12.2 C13.1 C14.1 U9.3",
+    "U9.2 L2.1 C15.2",
+    "U9.6 C15.1",
+    "U9.4 R5.2 R6.1 C19.2",
+    "L2.2 R5.1 C19.1 C16.1 C17.1 C18.1 R7.1 U5.1 ...",
+    "A1.4 NT1.1 D3.2 R4.2 R6.2 R8.2 R10.2 U9.1 U10.3 J2.4 J3.4 J4.4 J5.4 ...",
+    "A1.27 L1.2 U1.1 U2.5 U10.5 R51.1 ...",
+]
 
 mirrors = ["R1", "R2", "R3", "R15", "R19", "R11", "R14", "R12", "R13", "C20", "C22", "C23"]
 
@@ -26,6 +74,29 @@ pins = ["1", "2", "3", "4", "5", "6"]
 [ic.U11]
 value = "INA180A3"
 pins = ["1", "2", "3", "4", "5"]
+
+# Ports 2 to 4: the bench part, and the port's own.
+[[copy]]
+port = 2
+parts = { R11 = "R21", R12 = "R22", R13 = "R23", R14 = "R24", R15 = "R25", R19 = "R29", C20 = "C30", C22 = "C32", C23 = "C33" }
+ic.U3 = { ref = "U3", pins = ["5", "6", "3", "8", "4"] }
+ic.U5 = { ref = "U6", pins = ["1", "2", "3", "4", "5", "6"] }
+ic.U11 = { ref = "U12", pins = ["1", "2", "3", "4", "5"] }
+
+[[copy]]
+port = 3
+parts = { R11 = "R31", R12 = "R32", R13 = "R33", R14 = "R34", R15 = "R35", R19 = "R39", C20 = "C40", C22 = "C42", C23 = "C43" }
+ic.U3 = { ref = "U4", pins = ["1", "2", "7", "8", "4"] }
+ic.U5 = { ref = "U7", pins = ["1", "2", "3", "4", "5", "6"] }
+ic.U11 = { ref = "U13", pins = ["1", "2", "3", "4", "5"] }
+
+[[copy]]
+port = 4
+parts = { R11 = "R41", R12 = "R42", R13 = "R43", R14 = "R44", R15 = "R45", R19 = "R49", C20 = "C50", C22 = "C52", C23 = "C53" }
+reversed = ["R49"]
+ic.U3 = { ref = "U4", pins = ["5", "6", "3", "8", "4"] }
+ic.U5 = { ref = "U8", pins = ["1", "2", "3", "4", "5", "6"] }
+ic.U11 = { ref = "U14", pins = ["1", "2", "3", "4", "5"] }
 
 # ---- E-stop high, Nano pin high from 1 ms, 0.5 A from 8 ms, short at 20 ms
 
@@ -105,6 +176,76 @@ name = "adc_limit_max"
 meas = "find v(adc) at=39m"
 expect = 3.266
 rtol = 0.005
+
+# ---- A device that draws 0.5 A from the start. Only the limit less 0.5 A charges the capacitor, so
+# FAULT goes low although nothing is wrong. Worst case by hand: 532 mA limit, 180 uF (+20 %), 4 V
+# more to charge: 180u x 4 / 32 mA = 23 ms, 3 ms to turn on and 11 ms for FAULT to let go, 37 ms.
+# Firmware ignores FAULT for 50 ms after it turns a port on.
+
+[[case]]
+name = "loaded_nom"
+analysis = ".tran 10u 80m"
+alter = ["alterparam iload=0.5", "alterparam tload=0", "reset"]
+
+[[measure]]
+case = "loaded_nom"
+name = "t_up_nom"
+meas = "trig at=1m targ v(vbus) val=4.75 rise=1"
+max = 0.05
+
+[[measure]]
+case = "loaded_nom"
+name = "fault_after_nom"
+meas = "min v(fault) from=51m to=80m"
+min = 4.5
+
+[[case]]
+name = "loaded_min"
+analysis = ".tran 10u 80m"
+alter = ["alterparam iload=0.5", "alterparam tload=0", "alterparam scl=0.909", "reset"]
+
+[[measure]]
+case = "loaded_min"
+name = "t_flag_min"
+meas = "trig at=1m targ v(fault) val=2.5 fall=1"
+min = 0.003
+max = 0.05
+
+[[measure]]
+case = "loaded_min"
+name = "t_up_min"
+meas = "trig at=1m targ v(vbus) val=4.75 rise=1"
+max = 0.05
+
+[[measure]]
+case = "loaded_min"
+name = "fault_after_min"
+meas = "min v(fault) from=51m to=80m"
+min = 4.5
+
+[[case]]
+name = "loaded_worst"
+analysis = ".tran 10u 80m"
+alter = ["alterparam iload=0.5", "alterparam tload=0", "alterparam scl=0.9", "reset", "alter C23=180u"]
+
+[[measure]]
+case = "loaded_worst"
+name = "t_flag_worst"
+meas = "trig at=1m targ v(fault) val=2.5 fall=1"
+min = 0.003
+max = 0.05
+
+[[measure]]
+case = "loaded_worst"
+name = "t_up_worst"
+meas = "trig at=1m targ v(vbus) val=4.75 rise=1"
+max = 0.05
+
+[[measure]]
+case = "loaded_worst"
+name = "fault_after_worst"
+meas = "min v(fault) from=51m to=80m"
+min = 4.5
 
 # ---- INA180 offset at its 12 V common-mode limit, 500 uV: 10 mA at every current
 
