@@ -7408,7 +7408,7 @@
 		)
 		(uuid "1250ba87-0c9c-5a9f-b330-8dd2c987b8f5")
 	)
-	(text "Limit 537 / 591 / 653 mA (R41). Current: 50 mohm x 100 = 5 V/A on A0, 3.27 V at 653 mA.\nR46 joins D+ and D- (dedicated charging port): take it off before fitting R47 and R48."
+	(text "Limit 532 / 591 / 659 mA with R41's 1 %. Current: 50 mohm x 100 = 5 V/A on A0, 3.30 V at 659 mA.\nR46 joins D+ and D- (dedicated charging port): take it off before fitting R47 and R48."
 		(exclude_from_sim no)
 		(at 402 362.508 0)
 		(effects
@@ -7431,7 +7431,7 @@
 		)
 		(uuid "26b3094f-32d1-59d6-8bab-07e5d94e9c58")
 	)
-	(text "Limit 537 / 591 / 653 mA (R11). Current: 50 mohm x 100 = 5 V/A on A3, 3.27 V at 653 mA.\nR16 joins D+ and D- (dedicated charging port): take it off before fitting R17 and R18."
+	(text "Limit 532 / 591 / 659 mA with R11's 1 %. Current: 50 mohm x 100 = 5 V/A on A3, 3.30 V at 659 mA.\nR16 joins D+ and D- (dedicated charging port): take it off before fitting R17 and R18."
 		(exclude_from_sim no)
 		(at 210 326.684 0)
 		(effects
@@ -7546,7 +7546,7 @@
 		)
 		(uuid "7f5cc1cb-3934-5b58-b422-a726fb47357e")
 	)
-	(text "V = 0.596 V x (1 + 100k/13.3k) = 5.08 V. Limit 3.1 A at least (valley); the four ports take 2.61 A at most.\nEN is left open on purpose: U9 pulls it up. A6 reads V/2, A7 reads the 12 V bus / 4."
+	(text "V = 0.596 V x (1 + 100k/13.3k) = 5.08 V. Limit 3.1 A at least (valley); the four ports take 2.64 A at most.\nEN is left open on purpose: U9 pulls it up. A6 reads V/2, A7 reads the 12 V bus / 4.\nQ1's gate has no zener (20 V maximum): D3 clamps a surge, not a bus held above 20 V."
 		(exclude_from_sim no)
 		(at 210 146.33 0)
 		(effects
@@ -7593,7 +7593,7 @@
 		)
 		(uuid "b73d28c8-9982-5e05-abed-6d9af987ff94")
 	)
-	(text "Limit 537 / 591 / 653 mA (R31). Current: 50 mohm x 100 = 5 V/A on A1, 3.27 V at 653 mA.\nR36 joins D+ and D- (dedicated charging port): take it off before fitting R37 and R38."
+	(text "Limit 532 / 591 / 659 mA with R31's 1 %. Current: 50 mohm x 100 = 5 V/A on A1, 3.30 V at 659 mA.\nR36 joins D+ and D- (dedicated charging port): take it off before fitting R37 and R38."
 		(exclude_from_sim no)
 		(at 402 182.154 0)
 		(effects
@@ -7616,7 +7616,7 @@
 		)
 		(uuid "da47e9ec-607c-5540-84b6-f0db232ddb69")
 	)
-	(text "Limit 537 / 591 / 653 mA (R21). Current: 50 mohm x 100 = 5 V/A on A2, 3.27 V at 653 mA.\nR26 joins D+ and D- (dedicated charging port): take it off before fitting R27 and R28."
+	(text "Limit 532 / 591 / 659 mA with R21's 1 %. Current: 50 mohm x 100 = 5 V/A on A2, 3.30 V at 659 mA.\nR26 joins D+ and D- (dedicated charging port): take it off before fitting R27 and R28."
 		(exclude_from_sim no)
 		(at 210 507.038 0)
 		(effects
@@ -29862,7 +29862,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 25V X5R"
+		(property "Value" "22u 25V X5R"
 			(at 82.55 166.992 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29904,7 +29904,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31A106KBHNNNE"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 82.55 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -29915,7 +29915,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13585"
+		(property "LCSC" "C12891"
 			(at 82.55 162.56 0)
 			(hide yes)
 			(show_name no)

@@ -7372,6 +7372,7 @@
 		(property "Reference" "R17"
 			(at -0.5269 6.177 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "57607b3f-744b-4123-8d82-3bde2ce25c9a")
 			(effects
 				(font
@@ -7830,7 +7831,7 @@
 		(descr "USB type A, Horizontal, https://www.molex.com/pdm_docs/sd/676433910_sd.pdf")
 		(tags "USB_A Female Connector receptacle")
 		(property "Reference" "J2"
-			(at -4.855 5.36 0)
+			(at 9.4 -3.81 0)
 			(layer "F.SilkS")
 			(uuid "ee69c47e-c7bf-45d0-a9ea-eba329daa49a")
 			(effects
@@ -20290,7 +20291,7 @@
 		(descr "USB type A, Horizontal, https://www.molex.com/pdm_docs/sd/676433910_sd.pdf")
 		(tags "USB_A Female Connector receptacle")
 		(property "Reference" "J4"
-			(at 11.86 5.36 0)
+			(at 9.4 -3.81 0)
 			(layer "F.SilkS")
 			(uuid "45e6b904-981d-407e-b2fe-6b592c16918f")
 			(effects
@@ -22845,7 +22846,7 @@
 		(descr "USB type A, Horizontal, https://www.molex.com/pdm_docs/sd/676433910_sd.pdf")
 		(tags "USB_A Female Connector receptacle")
 		(property "Reference" "J5"
-			(at 11.86 5.36 0)
+			(at 9.4 -3.81 0)
 			(layer "F.SilkS")
 			(uuid "b02a4772-3bc3-4062-94cc-fb703c33ed09")
 			(effects
@@ -28031,7 +28032,7 @@
 		(descr "USB type A, Horizontal, https://www.molex.com/pdm_docs/sd/676433910_sd.pdf")
 		(tags "USB_A Female Connector receptacle")
 		(property "Reference" "J3"
-			(at 11.86 7.598 0)
+			(at 9.4 -3.81 0)
 			(layer "F.SilkS")
 			(uuid "df9f1ab5-fcc2-49d1-977f-f964383b95a0")
 			(effects
@@ -30846,7 +30847,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 25V X5R"
+		(property "Value" "22u 25V X5R"
 			(at 0 -1.85 0)
 			(layer "B.Fab")
 			(uuid "7288da29-2268-4330-b426-50f1b8190aa6")
@@ -30893,7 +30894,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL31A106KBHNNNE"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30907,7 +30908,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C13585"
+		(property "LCSC" "C12891"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -32859,7 +32860,7 @@
 		)
 	)
 	(gr_text "5V 500 mA"
-		(at 159.3 85.15 0)
+		(at 162.7 68.95 0)
 		(layer "F.SilkS")
 		(uuid "c0983eb1-c26a-4556-a6cf-7fcc9af8d6e4")
 		(effects
@@ -32870,7 +32871,7 @@
 		)
 	)
 	(gr_text "5V 500 mA"
-		(at 159.3 102.32 0)
+		(at 162.7 86.12 0)
 		(layer "F.SilkS")
 		(uuid "15562c41-a7a0-400f-8689-e7f552511cad")
 		(effects
@@ -32881,7 +32882,7 @@
 		)
 	)
 	(gr_text "5V 500 mA"
-		(at 159.3 119.49 0)
+		(at 162.7 103.29 0)
 		(layer "F.SilkS")
 		(uuid "3dcfdac2-2b01-4709-bc49-f4760f5c9d44")
 		(effects
@@ -32892,7 +32893,7 @@
 		)
 	)
 	(gr_text "5V 500 mA"
-		(at 159.3 136.66 0)
+		(at 162.7 120.46 0)
 		(layer "F.SilkS")
 		(uuid "be607cd6-ac85-4f80-891c-1845fe94458b")
 		(effects
@@ -32947,7 +32948,7 @@
 		)
 	)
 	(gr_text "PORT 1"
-		(at 159.3 83.65 0)
+		(at 162.7 67.5 0)
 		(layer "F.SilkS")
 		(uuid "99c172e7-21bc-45da-b10a-8312f2fe6efc")
 		(effects
@@ -32958,7 +32959,7 @@
 		)
 	)
 	(gr_text "PORT 2"
-		(at 159.3 100.82 0)
+		(at 162.7 84.67 0)
 		(layer "F.SilkS")
 		(uuid "c6673c3a-cb71-4a1c-bf8e-7f9eb224f9a5")
 		(effects
@@ -32969,7 +32970,7 @@
 		)
 	)
 	(gr_text "PORT 3"
-		(at 159.3 117.99 0)
+		(at 162.7 101.84 0)
 		(layer "F.SilkS")
 		(uuid "8e7cd19f-d7ae-4c96-ab16-75e493d277f2")
 		(effects
@@ -32980,7 +32981,7 @@
 		)
 	)
 	(gr_text "PORT 4"
-		(at 159.3 135.16 0)
+		(at 162.7 119.01 0)
 		(layer "F.SilkS")
 		(uuid "e4795eed-d222-4382-96d3-63fbe743fb4b")
 		(effects
@@ -57699,4 +57700,52 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_text "PORT 1"
+		(at 179.5 73.4 90)
+		(layer "B.SilkS")
+		(uuid "7b0c152b-be99-4dc7-a8d1-b02c9313e48d")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "PORT 2"
+		(at 179.5 90.57 90)
+		(layer "B.SilkS")
+		(uuid "ec18cfe5-2c65-4ce3-a370-d938962bb830")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "PORT 3"
+		(at 179.5 107.74 90)
+		(layer "B.SilkS")
+		(uuid "c2d7c2b2-60b2-417c-b1d0-07d7b26910ce")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "PORT 4"
+		(at 179.5 124.91 90)
+		(layer "B.SilkS")
+		(uuid "f19406c4-1e60-4c05-a383-f590b956f630")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
 )
