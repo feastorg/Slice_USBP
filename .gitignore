@@ -36,3 +36,9 @@ design-block-lib-table
 # the working tree every time anyone opens the board.
 *.kicad_prl
 _gate_out/
+
+# KiCad's zipped project backups
+*-backups/
+
+# SPICE decks and the netlist that hardware/sim/check.py writes
+build/

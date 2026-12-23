@@ -1,0 +1,62 @@
+* Behavioural models for the port bench. Written here from the datasheets, not vendor models.
+
+* SN74LVC1G17 (SCES351Y): Schmitt buffer. Thresholds at 5 V: VT+ 2.61 V, VT- 1.87 V, mid-range.
+* Pins: A GND Y VCC
+.SUBCKT LVC1G17_BEH a gnd y vcc
+Bs s 0 V = 0.5 + 0.5 * tanh(200 * (V(a) - V(vcc) * (0.52 - 0.14 * V(q))))
+Rq s q 1k
+Cq q 0 10p
+Rin a gnd 1g
+Bo gnd y I = V(vcc) > 1.65 ? (V(q) * V(vcc) - V(y)) / 25 : 10u * min(max(2 * (5.5 - V(y)), 0), 1)
+Co y gnd 10p
+.ENDS
+
+* SN74LVC2G08 (SCES198N), one gate. Below 1.65 V the outputs are off (Ioff): the bench takes the
+* datasheet's worst leakage, 10 uA out of the pin. Inputs switch at half the supply.
+* Pins: A B Y VCC GND
+.SUBCKT LVC2G08_BEH a b y vcc gnd
+Bs s 0 V = 0.25 * (1 + tanh(50 * (V(a) - V(vcc) / 2))) * (1 + tanh(50 * (V(b) - V(vcc) / 2)))
+Rs s q 1k
+Cs q 0 10p
+Ra a gnd 1g
+Rb b gnd 1g
+Bo gnd y I = V(vcc) > 1.65 ? (V(q) * V(vcc) - V(y)) / 25 : 10u * min(max(2 * (5.5 - V(y)), 0), 1)
+Co y gnd 10p
+.ENDS
+
+* INA180A3 (SBOS741H): gain 100, output 0 to VS - 0.03 V, 80 uA input bias on each input, 150 kHz.
+* Offset is a parameter: +/-500 uV at 12 V common mode, +/-150 uV at 0 V.
+* Pins: OUT GND INP INN VS
+.SUBCKT INA180A3_BEH out gnd inp inn vs vos=0
+Bi i 0 V = min(max(100 * (V(inp) - V(inn) + {vos}), 0.005), max(V(vs) - 0.03, 0.005))
+Rf i f 1k
+Cf f 0 1.06n
+Eo out gnd f 0 1
+Bp inp gnd I = V(inp) > 0.5 ? 80u : 0
+Bn inn gnd I = V(inn) > 0.5 ? 80u : 0
+.ENDS
+
+* TPS2553DBVR (SLVS841G): 85 mohm switch; enable at 0.88 V (0.66 to 1.1 V); output ramp 1.1 ms after a
+* 1 ms delay; constant current at ILIM = 23950 / R^0.977 (R in kohm, equation 2), sensed on the
+* RILIM pin, which the part holds at 0.4 V; FAULT low after 7.5 ms in current limit. It does NOT model
+* the thermal cycling a lasting short causes, the reverse-voltage trip or the 2 us short response.
+* scl scales the limit: 0.909 / 1 / 1.105 for the 537 / 591 / 653 mA of 44.2 kohm.
+* Pins as on the package: IN GND EN FAULT ILIM OUT
+.SUBCKT TPS2553_BEH in gnd en fault ilim out scl=1
+Bil ilim gnd I = -min((0.4 - V(ilim)) * 1m, 30u)
+Bl lim 0 V = {scl} * 23.95 * exp(-0.977 * ln(max(V(ilim, gnd) / max(min((0.4 - V(ilim)) * 1m, 30u), 1n), 1000) / 1000))
+Ben e0 0 V = 0.5 + 0.5 * tanh(100 * (V(en, gnd) - 0.88))
+Re e0 e1 1k
+Ce e1 0 1u
+Ren en gnd 100meg
+* gate drive: 0 to 1, slewed by the ramp; off falls fast
+Bg g 0 V = V(e1) > 0.63 ? min((V(e1) - 0.63) * 4, 1) : 0
+Bsw in out I = min(max(V(in, out), 0) / 0.085, V(lim)) * V(g) * (0.5 + 0.5 * tanh(1000 * V(in, out)))
+* in limit when the drop is above what the current limit gives across 85 mohm
+Bf f0 0 V = V(g) > 0.5 && V(in, out) > 1.05 * V(lim) * 0.085 ? 1 : 0
+Rf f0 f1 10.8k
+Cf f1 0 1u
+Bfl fault gnd I = V(f1) > 0.5 ? V(fault, gnd) / 180 : V(fault, gnd) / 5meg
+Ro out gnd 10meg
+Co out gnd 100p
+.ENDS
