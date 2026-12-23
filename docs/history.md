@@ -132,5 +132,10 @@ The OSF project, this repository and the paper record none.
 
 ## Response
 
-Rev B replaces the FT232/mux design with switched, current-limited, metered
-USB power ports (#2). Tag `rev-a-2024` keeps the earlier design.
+Rev B replaces the FT232/mux design with four switched, current-limited,
+metered USB power ports
+([#2](https://github.com/feastorg/Slice_USBP/issues/2)); the
+[README](../README.md) describes it. Its silkscreen title is
+`BREAD Slice / USB Power / SLC_USBP / G3 r1 12-2026`. Tag `rev-a-2024` keeps
+the earlier design, with the files this page names under `hardware/`,
+`firmware/` and `documentation/`.

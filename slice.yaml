@@ -1,40 +1,47 @@
 # slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
 schema_version: '2.2'
 id: slice-usbp
-name: USB Passthrough
-summary: USB passthrough and test interface slice.
-category: interface
+name: USB Power
+summary: Four switched, current-limited and metered 5 V USB-A power ports.
+category: power
 status: development
 hardware:
   hw_gen_current: 3
   interface: SI1
   pcb:
-    layers: 2
+    layers: 4
     dimensions: 70mm x 100mm
     thickness: 1.6mm
   mounting:
     pattern: slice-S-v0
   exceptions:
-  - item: zones.front_io:J1
-    reason: the 5 V I2C jack sits on the bus-side edge, facing the case wall, so a cable reaches it only with the slice out of the case
-    retire_by: the next board revision puts J1 on the front edge
-    issue: 8
+  - item: zones.front_io:J2
+    reason: the USB-A socket's face is on the front edge, but its 15.3 mm body is longer than the 11.1 mm opening is deep
+    retire_by: never; a USB-A socket is longer than the opening is deep
   - item: zones.front_io:J3
     reason: the USB-A socket's face is on the front edge, but its 15.3 mm body is longer than the 11.1 mm opening is deep
     retire_by: never; a USB-A socket is longer than the opening is deep
-    issue: 8
   - item: zones.front_io:J4
     reason: the USB-A socket's face is on the front edge, but its 15.3 mm body is longer than the 11.1 mm opening is deep
     retire_by: never; a USB-A socket is longer than the opening is deep
-    issue: 8
+  - item: zones.front_io:J5
+    reason: the USB-A socket's face is on the front edge, but its 15.3 mm body is longer than the 11.1 mm opening is deep
+    retire_by: never; a USB-A socket is longer than the opening is deep
+  - item: zones.front_edge:J2
+    reason: the USB-A socket's face is on the front edge so a plug goes in from outside; its courtyard reaches 0.5 mm past the edge, and the case notches the panel for it
+    retire_by: never; the plug must reach the socket from outside the case
   - item: zones.front_edge:J3
     reason: the USB-A socket's face is on the front edge so a plug goes in from outside; its courtyard reaches 0.5 mm past the edge, and the case notches the panel for it
     retire_by: never; the plug must reach the socket from outside the case
-    issue: 8
   - item: zones.front_edge:J4
     reason: the USB-A socket's face is on the front edge so a plug goes in from outside; its courtyard reaches 0.5 mm past the edge, and the case notches the panel for it
     retire_by: never; the plug must reach the socket from outside the case
-    issue: 8
+  - item: zones.front_edge:J5
+    reason: the USB-A socket's face is on the front edge so a plug goes in from outside; its courtyard reaches 0.5 mm past the edge, and the case notches the panel for it
+    retire_by: never; the plug must reach the socket from outside the case
+  - item: zones.front_edge:J6
+    reason: the hub option's USB-C socket, not fitted in the first build; its face is on the front edge so a plug goes in from outside
+    retire_by: never; the plug must reach the socket from outside the case
   mcu:
     form_factor: nano
   core: v1
@@ -44,6 +51,7 @@ interfaces:
 metadata:
   tags:
   - usb
-  - interface
-  - serial
-  - passthrough
+  - power
+  - charging
+  - current-limit
+  - current-sense

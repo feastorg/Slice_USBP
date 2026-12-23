@@ -1,79 +1,152 @@
-# USB Passthrough (USBP)
+# USB Power (USBP)
 
-A BREAD Slice with two USB-A sockets behind an FSUSB42 USB 2.0 switch and an
-FT232RL USB-to-serial bridge wired to the Nano's UART. The current design
-(rev A) cannot do what the 2023 HardwareX paper describes: see Status.
-Rev B, decided in [#2](https://github.com/feastorg/Slice_USBP/issues/2),
-replaces it with switched, current-limited, metered USB power ports.
+USBP gives a BREAD system four 5 V USB-A power ports that the Nano can switch,
+limit and meter one by one. Each port has a TPS2553 current-limited switch, a
+50 mΩ shunt with an INA180A3 amplifier into a Nano ADC, a 150 µF capacitor and
+ESD protection. A TPS54302 buck makes the ports' 5 V from the 12 V bus. The
+Nano has its own 5 V supply, so a shorted port cannot reset it. The bus E-stop
+turns all four ports off in hardware.
 
-**Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano ·
+The ports only supply power: no data passes. A USB hub option has a footprint
+and is not fitted (see [Hub option](#hub-option)).
+
+**Board:** S, 70 × 100 mm, 4 layers · **MCU:** Arduino Nano ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
 **Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_USBP/)
 
 ## Connections
 
+The four sockets are on the front edge, port 4 nearest the LED.
+
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J3 | USB1 | USB-A socket: D+/D− to the FSUSB42's port 1; VBUS on the slice's +5V through FB1 |
-| J4 | USB2 | USB-A socket: D+/D− to the FSUSB42's port 2; VBUS on the slice's +5V through FB2 |
-| J1 | 5V I2C Connector (back silk) | Qwiic-style socket at 5 V: pin 1 GND, pin 2 +5V, pin 3 I2C_DAT, pin 4 I2C_CLK, straight from the bus |
+| J2 | PORT 1, 5V 500 mA | USB-A: pin 1 VBUS, 2 D−, 3 D+, 4 GND, shell to GND |
+| J3 | PORT 2, 5V 500 mA | as J2 |
+| J4 | PORT 3, 5V 500 mA | as J2 |
+| J5 | PORT 4, 5V 500 mA | as J2 |
+| J6 | USB HUB OPTION, NOT FITTED | USB-C to a PC or Pi, hub option only |
 
-J2 is the bus socket.
+J1 is the bus socket. The ports take their power from its 12 V pins.
 
-**J1 is not a 3.3 V Qwiic port.** It carries +5V and the bus I2C lines with
-no level shifter, so a 3.3 V-only Qwiic device on it sees 5 V
-([#8](https://github.com/feastorg/Slice_USBP/issues/8)).
+## Ratings
 
-VBUS on J3 and J4 has no current limit or TVS: a short on either port loads
-the slice's +5V rail directly.
+- **Each port:** 5 V, 500 mA. The switch limits at 537 / 591 / 653 mA (minimum /
+  nominal / maximum, R_ILIM 44.2 kΩ). In an overload it holds that current and
+  the voltage falls; it does not latch off. A lasting short makes the switch
+  cycle on its own thermal limit until firmware turns the port off.
+- **All four ports:** 2.0 A at 500 mA each, 2.61 A with every switch at its
+  highest limit. U9 is a 3 A buck with a valley limit of at least 3.1 A.
+- **From the 12 V bus:** about 1.0 A at 4 × 500 mA and 1.3 A at worst. F1 is a
+  2 A one-shot fuse. Q1 blocks a reversed bus and D3 (SMBJ15A) clamps surges,
+  both for the port supply only.
+- **Port voltage:** 5.08 V at U9, about 4.97 V at a socket at 500 mA. With every
+  tolerance at its worst it runs from 4.73 V at 500 mA to 5.30 V unloaded; USB
+  asks for 4.75-5.25 V.
+- **Charging:** D+ and D− of each port are joined through a 0 Ω link (R16, R26,
+  R36, R46), the USB dedicated-charging-port signature. A phone may then ask for
+  up to 1.5 A: it reaches the limit, FAULT goes low, and it settles at about
+  0.55 A or stops.
 
 ## Nano pin map
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D0 | RT | FT232RL RXD (U3.5) |
-| D1 | TR | FT232RL TXD (U3.1) |
-| D2 | E_STOP_IN | E-stop input, LOW = stop; bus pin 6 through R3 (1k), R4 (100k) to GND |
-| D3 | INT | bus pin 7 |
-| D4 | SYNC | bus pin 8 |
+| D2 | ESTOP_SNS | E-stop input (buffered bus E-stop), LOW = stop |
+| D3 | INT_D3 | bus INT, through JP3 |
+| D4 | SYNC_D4 | bus SYNC, through JP4 |
 | D5 | LED | WS2812B-4020 status LED (D1) |
-| D7 | PWREN | FT232RL CBUS3 (U3.14), 10k pull-up (R2) to +5V |
-| D13 | SEL | FSUSB42 SEL (U2.2): picks J3 or J4 |
-| RESET | RESET | FT232RL DTR through C8, auto-reset |
-| A4 | I2C_DAT | bus pin 4 and J1 pin 3 |
-| A5 | I2C_CLK | bus pin 3 and J1 pin 4 |
+| D6, D7, D8, D9 | PORT1_ON - PORT4_ON | port 1-4 on, HIGH = on (100 kΩ pull-downs: off in reset) |
+| D10, D11, D12 | FAULT1 - FAULT3 | port 1-3 fault, LOW after 7.5 ms in current limit |
+| D13 | FAULT4_D13 | port 4 fault, LOW = fault, through a buffer (U10) and 430 Ω |
+| A0 | I4_ADC | port 4 current, 5 V/A |
+| A1 | I3_ADC | port 3 current, 5 V/A |
+| A2 | I2_ADC | port 2 current, 5 V/A |
+| A3 | I1_ADC | port 1 current, 5 V/A |
+| A4, A5 | I2C_DAT_A4, I2C_CLK_A5 | bus I2C, through JP2 and JP1 |
+| A6 | V5USB_ADC | port supply / 2 |
+| A7 | V12_ADC | 12 V bus / 4 |
+
+The port currents are in reverse order: port 1 is A3, port 4 is A0. One count of
+the 10-bit ADC is about 1 mA; 653 mA reads 3.27 V. The amplifier's offset is up
+to ±10 mA (500 µV on 50 mΩ), so firmware should take a zero with the port off.
+
+## E-stop
+
+A port is on only while the bus E-stop (J1 pin 6) is high and the Nano drives
+that port's pin high. The gate is hardware: R1 and R2, a 74LVC1G17 (U2) and two
+SN74LVC2G08 (U3, U4).
+
+| Bus E-stop | Nano | Ports |
+| --- | --- | --- |
+| high | port pin high | on |
+| low | any | all off |
+| unwired | any | all off (R2, 100 kΩ, pulls the line low) |
+| any | in reset or not fitted | all off (R15, R25, R35, R45) |
+| any | logic 5 V lost | all off (R19, R29, R39, R49 hold the enables low) |
+
+The stop removes power from the sockets; it does not discharge them. With
+nothing drawing current, a port's 150 µF capacitor takes about 5 s to run down.
+When power-cycling a hung device, leave the port off for at least 10 s.
+
+JP5 (BENCH, open by default, marked OPEN IN LOAF) pulls the line high through
+R51 (10 kΩ) for use off the Loaf. With it closed a driven-low line still stops
+the ports, but an unwired one no longer does. Leave it open in a Loaf.
+
+## Hub option
+
+The board also has the footprints of a CH334F USB 2.0 hub, so that devices could
+keep their data path to a PC or Pi. The first build leaves it out. To build it:
+
+- fit U30, U31, J6, Y1, R61, R62, C61, C62, C63 and the eight 0 Ω links R17,
+  R18, R27, R28, R37, R38, R47, R48;
+- remove the four charge links R16, R26, R36 and R46;
+- fit Y1, the 12 MHz crystal: the crystal-free CH334F is a factory option.
+
+J6's VBUS feeds nothing but the ESD array, so the computer does not power the
+ports and the ports do not power the computer. U30 has no VBUS-detect pin: its
+D+ pull-up stays on while the Slice is powered, also with the computer off.
+The hub pairs run on the back over the +5V plane, 0.3 mm wide with a 0.2 mm gap
+(about 89 Ω on JLC04161H-7628). No hub has been built or tested on this layout.
 
 ## Status
 
-- Built: no build of rev A is recorded. The silkscreen title ends
-  "rev.A [09-2024]". [docs/history.md](docs/history.md) covers the boards
-  published from 2021 to 2023.
-- Tested: no bench records. The 2023 paper's test claims and why they cannot
-  be reproduced from the published files are in
-  [docs/history.md](docs/history.md).
-- Known issues:
-  [#2](https://github.com/feastorg/Slice_USBP/issues/2) (rev A does not work;
-  rev B scope):
-  - Nano D1/TX meets the FT232RL's TXD and D0/RX its RXD, so the UART is not
-    crossed and no data passes. The FT232RL also shares D0/D1 with the
-    Nano's own USB-serial.
-  - Nothing on the board is a USB host, so a device plugged into J3 or J4
-    cannot enumerate.
-  - The FSUSB42 runs from +5V, above its 4.4 V maximum operating voltage.
-
-  [#8](https://github.com/feastorg/Slice_USBP/issues/8) (leftovers after the
-  core v1 round: buck values, input parts, FT232 decoupling, part numbers,
-  connector placement, J1 at 5 V, the silkscreen title).
+- Built: not built yet. The silkscreen title reads
+  `BREAD Slice / USB Power / SLC_USBP / G3 r1 12-2026`.
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
+- Hand parts: the Nano (A1), the bus socket (J1), the four USB-A sockets (J2-J5,
+  Molex 67643-3911) and the LED (D1). JLC places the other 96 fitted parts, on
+  both sides.
+- Tested: no bench records. One port is checked in simulation, below.
+- To check on the bench first: U9's temperature with all four ports at 500 mA,
+  the port voltage at that load, a shorted port, and the E-stop table above.
+- Earlier design: rev A, the FT232 board, could not do what its 2023 paper
+  describes. [docs/history.md](docs/history.md) has the evidence, and tag
+  `rev-a-2024` the files.
 
 ## Use
 
-Firmware: `firmware/USB_Test_Device.ino`, carried over from the published
-design. It opens the serial port at 9600 baud, lights the Nano's LED if the
-first character is `r`, and does nothing else: no I2C, no mux control and no
-e-stop. Firmware for this board must read the e-stop (D2) with no internal
-pull-up, as
+Firmware: none yet; `firmware/` holds a placeholder. It must read the e-stop
+(D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+requires of a G3 board, and D10-D13 as inputs. It should turn the ports on one
+at a time and turn a port off when its FAULT stays low.
 
-Tag `rev-a-2024` keeps the 2024 rev A design in KiCad 10 form.
+JP1-JP4 are bridged by default; cut one to isolate that bus line from the Nano.
+
+### Simulation
+
+`python3 hardware/sim/check.py`, with `kicad-cli` and `ngspice` on the PATH,
+checks one port's parts and nets against the schematic and simulates it from the
+E-stop line to the socket. With the datasheets' typical values:
+
+- the port reaches 4.75 V 2.7 ms after its pin goes high, with no false FAULT;
+- the ADC reads 2.50 V at 0.5 A, and 2.69 / 2.96 / 3.27 V at the switch's
+  minimum / nominal / maximum limit;
+- a short pulls FAULT low after 7.2 ms;
+- the port stays off with the E-stop low or unwired, the Nano in reset, or the
+  logic 5 V lost. Without R19 the last case turns the port on.
+
+The models are behavioural. The buck U9, the switch's thermal cycling and its
+fast short-circuit response are not in them.
