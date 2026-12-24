@@ -132,7 +132,7 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Hand parts: the Nano (A1), the bus socket (J1), the four USB-A sockets (J2-J5,
-  Molex 67643-3911) and the LED (D1). JLC places the other 97 fitted parts, on
+  Molex 67643-3911) and the LED (D1). JLC places the other 99 fitted parts, on
   both sides.
 - Ordering: 4 layers, 1.6 mm, inner copper 0.5 oz. If JLC's form offers a choice
   of stackup, pick JLC04161H-7628: the hub option's USB pairs are sized for it.
@@ -150,6 +150,10 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
   `rev-a-2024` the files.
 
 ## Use
+
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at most), so it
+stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
+USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
 
 Firmware: none yet; `firmware/` holds a placeholder. It must read the e-stop
 (D2) with no internal pull-up, as
