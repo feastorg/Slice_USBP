@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.3 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.3'
 id: slice-usbp
 name: USB Power
 summary: Four switched, current-limited and metered 5 V USB-A power ports.
@@ -45,6 +45,8 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    J6: 3.4 # 3.26 on HRO's drawing, +0.1
 interfaces:
   host:
     address_default: null
