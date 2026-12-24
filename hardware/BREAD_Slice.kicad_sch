@@ -29381,7 +29381,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uH Isat>=1.4A"
+		(property "Value" "4.7uH Isat>=3A"
 			(at 162.56 162.42 90)
 			(show_name no)
 			(do_not_autoplace no)
