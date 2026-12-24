@@ -41,6 +41,10 @@ J1 is the bus socket. The ports take their power from its 12 V pins.
   2 A one-shot fuse. Q1 blocks a reversed bus and D3 (SMBJ15A) clamps surges,
   both for the port supply only. Q1's gate has no zener: a bus held above 20 V
   is not covered.
+- **If U9's upper switch fails shorted,** 12 V reaches the port supply. D4 (SMCJ5.0A) then
+  conducts until F1 opens. By calculation it holds 7.3 V at 20 A, against 7 V absolute maximum
+  for the port switches (TPS2553). So it limits the damage and does not rule it out: do not
+  reuse the board, and check what was plugged in.
 - **Port voltage:** 5.08 V at U9, about 4.97 V at a socket at 500 mA. With every
   tolerance at its worst it runs from 4.73 V at 500 mA to 5.30 V unloaded; USB
   asks for 4.75-5.25 V.
@@ -128,7 +132,7 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Hand parts: the Nano (A1), the bus socket (J1), the four USB-A sockets (J2-J5,
-  Molex 67643-3911) and the LED (D1). JLC places the other 96 fitted parts, on
+  Molex 67643-3911) and the LED (D1). JLC places the other 97 fitted parts, on
   both sides.
 - Ordering: 4 layers, 1.6 mm, inner copper 0.5 oz. If JLC's form offers a choice
   of stackup, pick JLC04161H-7628: the hub option's USB pairs are sized for it.
