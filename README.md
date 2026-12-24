@@ -130,6 +130,9 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
 - Hand parts: the Nano (A1), the bus socket (J1), the four USB-A sockets (J2-J5,
   Molex 67643-3911) and the LED (D1). JLC places the other 96 fitted parts, on
   both sides.
+- Ordering: 4 layers, 1.6 mm, inner copper 0.5 oz. If JLC's form offers a choice
+  of stackup, pick JLC04161H-7628: the hub option's USB pairs are sized for it.
+  The first build, without the hub, does not depend on it.
 - Tested: no bench records. One port is checked in simulation, below.
 - To check on the bench:
   - U9's temperature with all four ports at 500 mA (first), and the port voltage
