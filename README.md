@@ -103,6 +103,9 @@ SN74LVC2G08 (U3, U4).
 | any | in reset or not fitted | all off (R15, R25, R35, R45) |
 | any | logic 5 V lost | all off (R19, R29, R39, R49 hold the enables low) |
 
+**A port comes back by itself when the stop is released,** as long as its Nano pin is high: the
+hardware does not latch, so the firmware must turn the ports off in a stop.
+
 The stop removes power from the sockets; it does not discharge them. With
 nothing drawing current, a port's 150 µF capacitor takes about 5 s to run down.
 When power-cycling a hung device, leave the port off for at least 10 s.
@@ -142,7 +145,7 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
   of stackup, pick JLC04161H-7628: the hub option's USB pairs are sized for it.
   The first build, without the hub, does not depend on it.
 - Tested: no bench records. One port is checked in simulation, below.
-- To check on the bench:
+- To check on the bench, after the [first power-up](docs/testing.md), which covers most of it:
   - U9's temperature with all four ports at 500 mA (first), and the port voltage
     at that load;
   - the peak on the port supply's input (V12P) when the 12 V bus is hot-plugged:
