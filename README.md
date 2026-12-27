@@ -151,7 +151,7 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
   - the peak on the port supply's input (V12P) when the 12 V bus is hot-plugged:
     U9's absolute maximum is 30 V;
   - with USB into the Nano only and no 12 V, all ports stay off, also with their pins
-    HIGH;
+    HIGH (the page checks that the ports' supply stays off; its sketch keeps the pins LOW);
   - a shorted port, a start into a 500 mA load, and the E-stop table above.
 - Earlier design: rev A, the FT232 board, could not do what its 2023 paper
   describes. [docs/history.md](docs/history.md) has the evidence, and tag
@@ -163,8 +163,12 @@ The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about
 stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
 USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
 
-Firmware: none yet; `firmware/` holds a placeholder. It must read the e-stop
-(D2) with no internal pull-up, as
+Firmware: `firmware/` holds a sketch for the bench, not a product. It prints the
+pins and the currents once a second, and turns the ports on with single characters
+from the serial monitor (`x`: all four off), for steps 5 to 12 of
+[Testing](docs/testing.md). It has not run on hardware, and it does not act on a FAULT.
+
+Any other sketch must read the e-stop (D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board, and D10-D13 as inputs. It should turn the ports on one
 at a time, and turn a port off when its FAULT stays low. **Turn a port on only while
