@@ -41,6 +41,10 @@ J1 is the bus socket. The ports take their power from its 12 V pins.
   2 A one-shot fuse. Q1 blocks a reversed bus and D3 (SMBJ15A) clamps surges,
   both for the port supply only. Q1's gate has no zener: a bus held above 20 V
   is not covered.
+- **Without the 12 V the ports are off.** R65 and R66 on U9's enable start the port supply at
+  about 8.0 V on the bus (8.5 V at most) and stop it at about 7.4 V. USB in the Nano puts only
+  about 4 V there, so the ports cannot draw on the computer's USB. U9 alone would start at 3.8
+  to 4.4 V. When the 12 V comes back, a port whose pin is still HIGH comes on again.
 - **If U9's upper switch fails shorted,** 12 V reaches the port supply. D4 (SMCJ5.0A) then
   conducts until F1 opens. By calculation it holds 7.3 V at 20 A, against 7 V absolute maximum
   for the port switches (TPS2553). So it limits the damage and does not rule it out: do not
@@ -132,7 +136,7 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Hand parts: the Nano (A1), the bus socket (J1), the four USB-A sockets (J2-J5,
-  Molex 67643-3911) and the LED (D1). JLC places the other 99 fitted parts, on
+  Molex 67643-3911) and the LED (D1). JLC places the other 101 fitted parts, on
   both sides.
 - Ordering: 4 layers, 1.6 mm, inner copper 0.5 oz. If JLC's form offers a choice
   of stackup, pick JLC04161H-7628: the hub option's USB pairs are sized for it.
@@ -143,7 +147,8 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
     at that load;
   - the peak on the port supply's input (V12P) when the 12 V bus is hot-plugged:
     U9's absolute maximum is 30 V;
-  - with USB into the Nano only and no 12 V, all ports stay off;
+  - with USB into the Nano only and no 12 V, all ports stay off, also with their pins
+    HIGH;
   - a shorted port, a start into a 500 mA load, and the E-stop table above.
 - Earlier design: rev A, the FT232 board, could not do what its 2023 paper
   describes. [docs/history.md](docs/history.md) has the evidence, and tag
@@ -159,7 +164,9 @@ Firmware: none yet; `firmware/` holds a placeholder. It must read the e-stop
 (D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board, and D10-D13 as inputs. It should turn the ports on one
-at a time, and turn a port off when its FAULT stays low.
+at a time, and turn a port off when its FAULT stays low. **Turn a port on only while
+A7 shows 10 V or more on the 12 V bus, and all ports off below that:** otherwise they come
+back by themselves when the 12 V returns.
 
 **Ignore a port's FAULT for 50 ms after turning it on.** A device that draws
 500 mA from the start leaves only the rest of the limit to charge the 150 µF, so
