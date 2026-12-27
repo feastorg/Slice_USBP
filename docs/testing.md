@@ -73,9 +73,10 @@ sockets are empty.
    - Above 5.5 V: check R63 and R64, and until then never have USB and 12 V on together.
 6. **USB alone.** Switch off. Clip the stop lead, closed, from the Nano's 5V pin through its 1 kΩ to J1 pin
    6, and check that it touches no other pin. Ports empty, 12 V off, USB in, type 1. The sketch shows D2 = 1
-   and D6 = 1, the diode D3's band end has about 4 V, and **5V_USB and port 1 stay under 1 V.** Then switch
-   the 12 V on, limit 0.5 A: port 1 comes on by itself. Only that shows that the 0 V came from the missing
-   12 V. Type 0.
+   and D6 = 1, the diode D3's band end has about 4 V (under 3.5 V: the bench supply pulls it down. USB out,
+   take its plus off J1, and repeat, or the step proves nothing), and **5V_USB and port 1 stay under 1 V.**
+   If you took the plus off: USB out, put it back, USB in, type 1 again. Then switch the 12 V on, limit 0.5
+   A: port 1 comes on by itself. Only that shows that the 0 V came from the missing 12 V. Type 0.
    - 5V_USB is up without the 12 V: check R65 and R66. The ports would draw on the computer's USB.
 
 ## Functions
