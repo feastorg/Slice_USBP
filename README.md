@@ -103,6 +103,9 @@ SN74LVC2G08 (U3, U4).
 | any | in reset or not fitted | all off (R15, R25, R35, R45) |
 | any | logic 5 V lost | all off (R19, R29, R39, R49 hold the enables low) |
 
+**A port comes back by itself when the stop is released,** as long as its Nano pin is high: the
+hardware does not latch, so the firmware must turn the ports off in a stop.
+
 The stop removes power from the sockets; it does not discharge them. With
 nothing drawing current, a port's 150 µF capacitor takes about 5 s to run down.
 When power-cycling a hung device, leave the port off for at least 10 s.
