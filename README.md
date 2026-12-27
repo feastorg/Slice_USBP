@@ -142,7 +142,7 @@ together (about 89 Ω on JLC04161H-7628). The port pairs' two lines differ by
   of stackup, pick JLC04161H-7628: the hub option's USB pairs are sized for it.
   The first build, without the hub, does not depend on it.
 - Tested: no bench records. One port is checked in simulation, below.
-- To check on the bench:
+- To check on the bench, after the [first power-up](docs/testing.md), which covers most of it:
   - U9's temperature with all four ports at 500 mA (first), and the port voltage
     at that load;
   - the peak on the port supply's input (V12P) when the 12 V bus is hot-plugged:
